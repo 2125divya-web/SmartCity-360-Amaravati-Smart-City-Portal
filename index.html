@@ -1,0 +1,2650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartCity 360 — Amaravati Smart City Portal</title>
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================================================
+       SMARTCITY 360 — Pure CSS3 Government Smart City Portal (Zero JavaScript)
+       Color Palette:
+       - Deep Navy Blue: #0a192f / #0f294a
+       - Sky Blue:       #0284c7 / #38bdf8
+       - Clean White:    #ffffff
+       - Light Grey:     #f1f5f9 / #e2e8f0
+       - Emerald Green:  #10b981 / #059669
+       - Crimson Red:    #dc2626 (Emergency Section)
+       ========================================================================== */
+
+    :root {
+      --navy-dark: #0a192f;
+      --navy-mid: #0f294a;
+      --sky-blue: #0284c7;
+      --sky-light: #38bdf8;
+      --sky-tint: #e0f2fe;
+      --emerald: #10b981;
+      --emerald-dark: #059669;
+      --emerald-tint: #d1fae5;
+      --emergency-red: #dc2626;
+      --emergency-dark: #991b1b;
+      --emergency-tint: #fef2f2;
+      --bg-white: #ffffff;
+      --bg-grey: #f1f5f9;
+      --border-grey: #e2e8f0;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --shadow-sm: 0 4px 14px rgba(10, 25, 47, 0.06);
+      --shadow-md: 0 12px 28px rgba(10, 25, 47, 0.10);
+      --shadow-lg: 0 20px 44px rgba(2, 132, 199, 0.16);
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text-main);
+      background-color: var(--bg-white);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .brand-title, .btn {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .section-padding {
+      padding: 84px 0;
+    }
+
+    .bg-light-grey {
+      background-color: var(--bg-grey);
+    }
+
+    .bg-navy {
+      background-color: var(--navy-dark);
+      color: #ffffff;
+    }
+
+    /* Section Header Pattern */
+    .section-header {
+      text-align: center;
+      max-width: 740px;
+      margin: 0 auto 50px;
+    }
+
+    .section-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--sky-tint);
+      color: var(--sky-blue);
+      font-weight: 700;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      padding: 6px 16px;
+      border-radius: 50px;
+      margin-bottom: 12px;
+    }
+
+    .section-tag.green {
+      background: var(--emerald-tint);
+      color: var(--emerald-dark);
+    }
+
+    .section-tag.red {
+      background: #fee2e2;
+      color: var(--emergency-red);
+    }
+
+    .section-title {
+      font-size: 2.25rem;
+      font-weight: 800;
+      color: var(--navy-dark);
+      line-height: 1.2;
+      margin-bottom: 14px;
+    }
+
+    .section-title span {
+      color: var(--sky-blue);
+    }
+
+    .section-title.green span {
+      color: var(--emerald-dark);
+    }
+
+    .section-subtitle {
+      font-size: 1rem;
+      color: var(--text-muted);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 26px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.94rem;
+      cursor: pointer;
+      border: none;
+      transition: var(--transition);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--sky-blue), #0369a1);
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(2, 132, 199, 0.28);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(2, 132, 199, 0.38);
+    }
+
+    .btn-emerald {
+      background: linear-gradient(135deg, var(--emerald), var(--emerald-dark));
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(16, 185, 129, 0.28);
+    }
+
+    .btn-emerald:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(16, 185, 129, 0.38);
+    }
+
+    .btn-glass {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border: 1.5px solid rgba(255, 255, 255, 0.38);
+      backdrop-filter: blur(8px);
+    }
+
+    .btn-glass:hover {
+      background: #ffffff;
+      color: var(--navy-dark);
+    }
+
+    /* ==========================================================================
+       1. TOP CIVIC BAR & STICKY NAVIGATION BAR
+       ========================================================================== */
+    .civic-top-bar {
+      background: var(--navy-dark);
+      color: #cbd5e1;
+      font-size: 0.78rem;
+      padding: 7px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .civic-top-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .civic-top-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .civic-status-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--emerald);
+      margin-right: 6px;
+    }
+
+    .civic-top-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .civic-top-right a {
+      color: #38bdf8;
+      font-weight: 600;
+    }
+
+    .civic-top-right a.sos-pill {
+      background: var(--emergency-red);
+      color: #ffffff;
+      padding: 2px 10px;
+      border-radius: 50px;
+      font-weight: 700;
+    }
+
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-grey);
+      box-shadow: 0 4px 18px rgba(10, 25, 47, 0.05);
+    }
+
+    .nav-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 76px;
+      gap: 14px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .logo-emblem {
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--navy-dark), var(--sky-blue));
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 14px rgba(2, 132, 199, 0.25);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-title {
+      font-size: 1.32rem;
+      font-weight: 800;
+      color: var(--navy-dark);
+      line-height: 1.1;
+      letter-spacing: -0.4px;
+    }
+
+    .brand-title span {
+      color: var(--sky-blue);
+    }
+
+    .brand-sub {
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--emerald-dark);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .nav-links a {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--navy-dark);
+      padding: 6px 2px;
+      position: relative;
+      transition: var(--transition);
+      white-space: nowrap;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2.5px;
+      background: var(--sky-blue);
+      border-radius: 2px;
+      transition: var(--transition);
+    }
+
+    .nav-links a:hover {
+      color: var(--sky-blue);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-links a.nav-emergency {
+      color: var(--emergency-red);
+      font-weight: 700;
+    }
+
+    .nav-links a.nav-emergency::after {
+      background: var(--emergency-red);
+    }
+
+    .nav-search-form {
+      display: flex;
+      align-items: center;
+      background: var(--bg-grey);
+      border: 1px solid var(--border-grey);
+      border-radius: 50px;
+      padding: 5px 6px 5px 14px;
+      width: 210px;
+      transition: var(--transition);
+    }
+
+    .nav-search-form:focus-within {
+      background: #ffffff;
+      border-color: var(--sky-blue);
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.14);
+    }
+
+    .nav-search-form input {
+      border: none;
+      background: transparent;
+      outline: none;
+      font-size: 0.82rem;
+      width: 100%;
+      color: var(--text-main);
+    }
+
+    .nav-search-form button {
+      background: var(--sky-blue);
+      color: #ffffff;
+      border: none;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: var(--transition);
+    }
+
+    .nav-search-form button:hover {
+      background: var(--navy-dark);
+    }
+
+    /* Pure CSS Mobile Drawer Toggle */
+    #menu-toggle {
+      display: none;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      gap: 5px;
+      width: 40px;
+      height: 40px;
+      padding: 8px;
+      background: var(--bg-grey);
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .mobile-menu-btn span {
+      display: block;
+      width: 100%;
+      height: 2.5px;
+      background: var(--navy-dark);
+      border-radius: 2px;
+    }
+
+    /* ==========================================================================
+       2. HERO SECTION
+       ========================================================================== */
+    .hero {
+      position: relative;
+      min-height: 620px;
+      display: flex;
+      align-items: center;
+      background: linear-gradient(
+          110deg,
+          rgba(10, 25, 47, 0.92) 0%,
+          rgba(15, 41, 74, 0.84) 55%,
+          rgba(2, 132, 199, 0.62) 100%
+        ),
+        url('https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?auto=format&fit=crop&w=1920&q=85') center/cover no-repeat;
+      color: #ffffff;
+      padding: 88px 0;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      align-items: center;
+      gap: 44px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(56, 189, 248, 0.16);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: #7dd3fc;
+      padding: 7px 16px;
+      border-radius: 50px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: 3.35rem;
+      font-weight: 800;
+      line-height: 1.12;
+      margin-bottom: 18px;
+      letter-spacing: -0.6px;
+    }
+
+    .hero h1 span {
+      color: var(--sky-light);
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      color: #e2e8f0;
+      margin-bottom: 32px;
+      max-width: 620px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 36px;
+    }
+
+    .hero-highlights {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      padding-top: 22px;
+      border-top: 1px solid rgba(255, 255, 255, 0.18);
+      font-size: 0.88rem;
+      color: #cbd5e1;
+    }
+
+    .hero-highlights span {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+    }
+
+    .hero-highlights i {
+      color: var(--emerald);
+      font-style: normal;
+      font-weight: 800;
+    }
+
+    /* Quick Citizen Dashboard Panel in Hero */
+    .hero-quick-panel {
+      background: rgba(15, 41, 74, 0.78);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.3);
+    }
+
+    .hero-quick-panel h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .hero-quick-panel h3 span {
+      font-size: 0.72rem;
+      background: rgba(16, 185, 129, 0.2);
+      color: #6ee7b7;
+      padding: 3px 10px;
+      border-radius: 50px;
+    }
+
+    .quick-link-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .quick-link-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(255, 255, 255, 0.07);
+      padding: 12px 15px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: var(--transition);
+    }
+
+    .quick-link-item:hover {
+      background: var(--sky-blue);
+      transform: translateX(4px);
+    }
+
+    /* ==========================================================================
+       3. ABOUT SMART CITY SECTION
+       ========================================================================== */
+    .about-layout {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 44px;
+      align-items: center;
+      margin-bottom: 48px;
+    }
+
+    .about-text h2 {
+      font-size: 2.15rem;
+      font-weight: 800;
+      color: var(--navy-dark);
+      margin-bottom: 16px;
+      line-height: 1.22;
+    }
+
+    .about-text h2 span {
+      color: var(--sky-blue);
+    }
+
+    .about-text p {
+      color: var(--text-muted);
+      margin-bottom: 18px;
+      font-size: 0.98rem;
+    }
+
+    .vision-mission-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-top: 24px;
+    }
+
+    .vm-box {
+      background: var(--bg-grey);
+      border-left: 4px solid var(--sky-blue);
+      padding: 18px;
+      border-radius: 12px;
+    }
+
+    .vm-box.mission {
+      border-left-color: var(--emerald);
+    }
+
+    .vm-box h4 {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--navy-dark);
+      margin-bottom: 6px;
+    }
+
+    .vm-box p {
+      font-size: 0.86rem;
+      margin: 0;
+      color: var(--text-muted);
+    }
+
+    .about-gallery {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .about-gallery img {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-md);
+    }
+
+    .about-gallery img.tall-img {
+      grid-column: span 2;
+      height: 230px;
+    }
+
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 22px;
+    }
+
+    .pillar-card {
+      background: #ffffff;
+      border: 1px solid var(--border-grey);
+      border-radius: var(--radius-md);
+      padding: 24px 20px;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+    }
+
+    .pillar-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--sky-blue);
+      box-shadow: var(--shadow-md);
+    }
+
+    .pillar-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: var(--sky-tint);
+      color: var(--sky-blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+
+    .pillar-icon.green {
+      background: var(--emerald-tint);
+      color: var(--emerald-dark);
+    }
+
+    .pillar-card h3 {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--navy-dark);
+      margin-bottom: 8px;
+    }
+
+    .pillar-card p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       4. SMART TRANSPORTATION SECTION (6 Cards)
+       ========================================================================== */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+
+    .media-card {
+      background: #ffffff;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--border-grey);
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .media-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-lg);
+      border-color: rgba(2, 132, 199, 0.4);
+    }
+
+    .media-card-img {
+      position: relative;
+      height: 200px;
+      overflow: hidden;
+    }
+
+    .media-card-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.45s ease;
+    }
+
+    .media-card:hover .media-card-img img {
+      transform: scale(1.06);
+    }
+
+    .media-badge {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      background: rgba(10, 25, 47, 0.86);
+      color: #ffffff;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 50px;
+    }
+
+    .media-badge.green {
+      background: var(--emerald-dark);
+    }
+
+    .media-card-body {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .media-card-body h3 {
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: var(--navy-dark);
+      margin-bottom: 8px;
+    }
+
+    .media-card-body p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .card-link {
+      margin-top: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--sky-blue);
+      transition: var(--transition);
+    }
+
+    .card-link:hover {
+      color: var(--navy-dark);
+      gap: 10px;
+    }
+
+    /* ==========================================================================
+       5. HEALTHCARE & HOSPITALS SECTION (3 Sample Hospital Cards)
+       ========================================================================== */
+    .sample-notice {
+      background: #e0f2fe;
+      border: 1px solid #bae6fd;
+      color: var(--navy-mid);
+      font-size: 0.85rem;
+      padding: 12px 18px;
+      border-radius: 10px;
+      text-align: center;
+      max-width: 820px;
+      margin: -24px auto 38px;
+      font-weight: 500;
+    }
+
+    .hospital-meta-list {
+      border-top: 1px solid var(--border-grey);
+      padding-top: 14px;
+      margin-top: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.85rem;
+    }
+
+    .hospital-meta-list li {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--text-main);
+    }
+
+    .hospital-meta-list strong {
+      color: var(--navy-dark);
+    }
+
+    .ambulance-tag {
+      background: var(--emerald-tint);
+      color: var(--emerald-dark);
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+    }
+
+    /* ==========================================================================
+       7. PUBLIC SERVICES SECTION (8 Icon Cards)
+       ========================================================================== */
+    .service-card {
+      background: #ffffff;
+      border-radius: var(--radius-md);
+      padding: 26px 22px;
+      border: 1px solid var(--border-grey);
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .service-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--sky-blue);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .service-icon-box {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--sky-tint), #bae6fd);
+      color: var(--sky-blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+      transition: var(--transition);
+    }
+
+    .service-card:hover .service-icon-box {
+      background: var(--sky-blue);
+      color: #ffffff;
+    }
+
+    .service-card h3 {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--navy-dark);
+      margin-bottom: 8px;
+    }
+
+    .service-card p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    /* ==========================================================================
+       8. EMERGENCY INFORMATION SECTION (Crimson Red Alert Theme)
+       ========================================================================== */
+    .emergency-section {
+      background: linear-gradient(135deg, #7f1d1d 0%, #991b1b 50%, #b91c1c 100%);
+      color: #ffffff;
+      padding: 76px 0;
+    }
+
+    .emergency-header {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 44px;
+    }
+
+    .emergency-header .section-tag {
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+    }
+
+    .emergency-header h2 {
+      font-size: 2.3rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .emergency-header p {
+      color: #fecaca;
+      font-size: 1rem;
+    }
+
+    .emergency-card {
+      background: #ffffff;
+      color: var(--text-main);
+      border-radius: var(--radius-lg);
+      padding: 28px 22px;
+      text-align: center;
+      border-top: 6px solid var(--emergency-red);
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.25);
+      transition: var(--transition);
+    }
+
+    .emergency-card:hover {
+      transform: translateY(-6px);
+    }
+
+    .emergency-icon {
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      background: var(--emergency-tint);
+      color: var(--emergency-red);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 16px;
+    }
+
+    .emergency-card h3 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--navy-dark);
+      margin-bottom: 6px;
+    }
+
+    .emergency-number {
+      display: block;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 2.4rem;
+      font-weight: 800;
+      color: var(--emergency-red);
+      line-height: 1.15;
+      margin: 10px 0;
+    }
+
+    .emergency-card p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       9. CITY STATISTICS SECTION (Sample Metrics)
+       ========================================================================== */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .stat-card {
+      background: #ffffff;
+      border: 1px solid var(--border-grey);
+      border-radius: var(--radius-lg);
+      padding: 28px 24px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+    }
+
+    .stat-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--sky-blue);
+      box-shadow: var(--shadow-md);
+    }
+
+    .stat-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 16px;
+      background: var(--sky-tint);
+      color: var(--sky-blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .stat-icon.green {
+      background: var(--emerald-tint);
+      color: var(--emerald-dark);
+    }
+
+    .stat-number {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--navy-dark);
+      line-height: 1.1;
+    }
+
+    .stat-label {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--sky-blue);
+      margin: 3px 0;
+    }
+
+    .stat-desc {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       11. SMART ENVIRONMENT SECTION (Emerald Sustainability Theme)
+       ========================================================================== */
+    .env-banner {
+      background: linear-gradient(120deg, var(--navy-dark) 0%, #064e3b 100%);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 36px 40px;
+      margin-bottom: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .env-banner h3 {
+      font-size: 1.65rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .env-banner p {
+      color: #a7f3d0;
+      font-size: 0.96rem;
+      max-width: 720px;
+    }
+
+    .env-card {
+      background: #ffffff;
+      border-radius: var(--radius-md);
+      padding: 26px 22px;
+      border: 1px solid var(--border-grey);
+      border-top: 4px solid var(--emerald);
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+    }
+
+    .env-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .env-card h3 {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--navy-dark);
+      margin: 14px 0 8px;
+    }
+
+    .env-card p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       12. LATEST NEWS & ANNOUNCEMENTS (4 Cards)
+       ========================================================================== */
+    .news-date {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--sky-blue);
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    /* ==========================================================================
+       13. CONTACT & CITIZEN HELPDESK SECTION
+       ========================================================================== */
+    .contact-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 36px;
+      align-items: start;
+    }
+
+    .contact-details-box {
+      background: var(--navy-dark);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 36px 32px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .contact-details-box h3 {
+      font-size: 1.5rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .contact-details-box > p {
+      color: #cbd5e1;
+      font-size: 0.92rem;
+      margin-bottom: 26px;
+    }
+
+    .contact-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .contact-row-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--sky-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .contact-row h4 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .contact-row p {
+      font-size: 0.88rem;
+      color: #cbd5e1;
+    }
+
+    .social-links-row {
+      display: flex;
+      gap: 12px;
+      margin-top: 26px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .social-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.85rem;
+      transition: var(--transition);
+    }
+
+    .social-badge:hover {
+      background: var(--sky-blue);
+      transform: translateY(-2px);
+    }
+
+    .contact-form-box {
+      background: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 36px 32px;
+      border: 1px solid var(--border-grey);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--navy-dark);
+      margin-bottom: 7px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px 15px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border-grey);
+      background: var(--bg-grey);
+      font-family: inherit;
+      font-size: 0.92rem;
+      color: var(--text-main);
+      outline: none;
+      transition: var(--transition);
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      background: #ffffff;
+      border-color: var(--sky-blue);
+      box-shadow: 0 0 0 4px rgba(2, 132, 199, 0.12);
+    }
+
+    /* ==========================================================================
+       14. COMPREHENSIVE CIVIC FOOTER
+       ========================================================================== */
+    .footer {
+      background: #060f1e;
+      color: #cbd5e1;
+      padding: 70px 0 28px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr 1fr 1.15fr;
+      gap: 36px;
+      padding-bottom: 46px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .footer-brand p {
+      margin: 16px 0 22px;
+      font-size: 0.88rem;
+      color: #94a3b8;
+      line-height: 1.65;
+    }
+
+    .footer h4 {
+      color: #ffffff;
+      font-size: 1.02rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    .footer ul li {
+      margin-bottom: 10px;
+    }
+
+    .footer ul a {
+      font-size: 0.88rem;
+      color: #94a3b8;
+      transition: var(--transition);
+    }
+
+    .footer ul a:hover {
+      color: var(--sky-light);
+      padding-left: 4px;
+    }
+
+    .footer-emergency-list li {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      padding: 6px 10px;
+      background: rgba(220, 38, 38, 0.14);
+      border-left: 3px solid var(--emergency-red);
+      border-radius: 6px;
+      color: #fecaca;
+    }
+
+    .footer-emergency-list strong {
+      color: #ffffff;
+    }
+
+    .footer-bottom {
+      padding-top: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      font-size: 0.82rem;
+      color: #94a3b8;
+    }
+
+    /* ==========================================================================
+       RESPONSIVE MEDIA QUERIES (Desktop, Tablet, Mobile)
+       ========================================================================== */
+    @media (max-width: 1180px) {
+      .nav-search-form {
+        display: none;
+      }
+      .pillars-grid,
+      .grid-4 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 980px) {
+      .mobile-menu-btn {
+        display: flex;
+      }
+
+      .nav-links {
+        position: absolute;
+        top: 76px;
+        left: 0;
+        right: 0;
+        background: #ffffff;
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 20px 24px;
+        gap: 14px;
+        border-bottom: 1px solid var(--border-grey);
+        box-shadow: 0 16px 32px rgba(10, 25, 47, 0.12);
+        display: none;
+      }
+
+      #menu-toggle:checked ~ .nav-links {
+        display: flex;
+      }
+
+      .hero-grid,
+      .about-layout,
+      .contact-wrapper {
+        grid-template-columns: 1fr;
+      }
+
+      .grid-3,
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .section-padding {
+        padding: 60px 0;
+      }
+
+      .section-title {
+        font-size: 1.8rem;
+      }
+
+      .hero {
+        padding: 64px 0;
+      }
+
+      .hero h1 {
+        font-size: 2.2rem;
+      }
+
+      .vision-mission-grid,
+      .pillars-grid,
+      .grid-3,
+      .grid-4,
+      .stats-grid,
+      .form-row-2,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .env-banner {
+        flex-direction: column;
+        text-align: center;
+        padding: 28px 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Official Civic Status Bar -->
+  <div class="civic-top-bar">
+    <div class="container civic-top-inner">
+      <div class="civic-top-left">
+        <span><i class="civic-status-dot"></i>SmartCity 360 Integrated Command &amp; Control Portal</span>
+        <span>Amaravati • Andhra Pradesh, India</span>
+      </div>
+      <div class="civic-top-right">
+        <a href="#services">Citizen e-Services</a>
+        <a href="#emergency" class="sos-pill">24/7 Emergency: 112</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       1. STICKY NAVIGATION BAR
+       ======================================================================== -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <!-- Smart City SVG Logo & Title -->
+      <a href="#home" class="logo">
+        <div class="logo-emblem">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 21h18"></path>
+            <path d="M5 21V7l7-4 7 4v14"></path>
+            <path d="M9 21v-6h6v6"></path>
+            <circle cx="12" cy="10" r="1.5"></circle>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">SmartCity <span>360</span></span>
+          <span class="brand-sub">Amaravati Civic Portal</span>
+        </div>
+      </a>
+
+      <!-- Pure CSS Mobile Toggle -->
+      <input type="checkbox" id="menu-toggle" aria-label="Toggle Menu">
+
+      <!-- Navigation Links -->
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#home">Home</a>
+        <a href="#about">About City</a>
+        <a href="#transport">Transportation</a>
+        <a href="#healthcare">Healthcare</a>
+        <a href="#education">Education</a>
+        <a href="#services">Public Services</a>
+        <a href="#emergency" class="nav-emergency">Emergency</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <!-- Search Bar -->
+      <form action="#services" class="nav-search-form">
+        <input type="text" placeholder="Search city services..." aria-label="Search city services">
+        <button type="submit" aria-label="Search">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+      </form>
+
+      <label for="menu-toggle" class="mobile-menu-btn" aria-label="Open Navigation">
+        <span></span>
+        <span></span>
+        <span></span>
+      </label>
+    </div>
+  </header>
+
+  <main>
+    <!-- ======================================================================
+         2. HERO SECTION
+         ====================================================================== -->
+    <section id="home" class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-badge">
+            <span>🌐 Next-Generation Digital Governance &amp; Urban Innovation</span>
+          </div>
+          <h1>WELCOME TO THE <span>CITY OF TOMORROW</span></h1>
+          <p>Experience SmartCity 360 — Amaravati's unified citizen portal integrating AI-powered mobility, green energy infrastructure, digital public services, and sustainable urban living.</p>
+
+          <div class="hero-buttons">
+            <a href="#about" class="btn btn-primary">Explore Our City &rarr;</a>
+            <a href="#services" class="btn btn-glass">Discover Smart Services</a>
+          </div>
+
+          <div class="hero-highlights">
+            <span><i>✓</i> 100% Digital Citizen Services</span>
+            <span><i>✓</i> Clean Solar &amp; Green Mobility</span>
+            <span><i>✓</i> 24/7 Smart Command Security</span>
+          </div>
+        </div>
+
+        <!-- Citizen Quick Access Panel -->
+        <aside class="hero-quick-panel">
+          <h3>
+            Citizen Quick Portal
+            <span>● Online</span>
+          </h3>
+          <div class="quick-link-list">
+            <a href="#services" class="quick-link-item">
+              <span>💳 Online Water &amp; Power Bill Pay</span>
+              <span>&rarr;</span>
+            </a>
+            <a href="#transport" class="quick-link-item">
+              <span>🚇 Metro Rail &amp; E-Bus Live Routes</span>
+              <span>&rarr;</span>
+            </a>
+            <a href="#healthcare" class="quick-link-item">
+              <span>🏥 Smart Hospitals &amp; 108 Ambulance</span>
+              <span>&rarr;</span>
+            </a>
+            <a href="#locations" class="quick-link-item">
+              <span>📍 City Transit Hubs &amp; Parks</span>
+              <span>&rarr;</span>
+            </a>
+            <a href="#emergency" class="quick-link-item" style="border-color: rgba(220, 38, 38, 0.5);">
+              <span>🚨 Emergency Helplines (112 / 101)</span>
+              <span>&rarr;</span>
+            </a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         3. ABOUT SMART CITY SECTION
+         ====================================================================== -->
+    <section id="about" class="section-padding">
+      <div class="container">
+        <div class="about-layout">
+          <div class="about-text">
+            <span class="section-tag">About SmartCity 360</span>
+            <h2>Building a Connected, Resilient &amp; <span>Sustainable Amaravati</span></h2>
+            <p>SmartCity 360 represents a citizen-centric urban ecosystem where Internet of Things (IoT) sensors, high-speed fiber connectivity, renewable microgrids, and transparent e-governance converge to elevate everyday quality of life.</p>
+            <p>Designed along the scenic Krishna River corridor in Andhra Pradesh, our urban blueprint prioritizes walkability, zero-emission transit, lush riverfront parks, and accessible digital infrastructure for every resident.</p>
+
+            <div class="vision-mission-grid">
+              <div class="vm-box">
+                <h4>Our Vision</h4>
+                <p>To establish an inclusive, carbon-neutral smart metropolis setting global benchmarks in digital governance and green living.</p>
+              </div>
+              <div class="vm-box mission">
+                <h4>Our Mission</h4>
+                <p>Deliver seamless public services, intelligent transit, clean air, and safe neighborhoods through real-time civic innovation.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="about-gallery">
+            <img class="tall-img" src="https://images.unsplash.com/photo-1449824913935-59a10b8d2000?auto=format&fit=crop&w=1000&q=80" alt="Modern Smart City Skyline and Roads">
+            <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=600&q=80" alt="Smart Digital Infrastructure">
+            <img src="https://images.unsplash.com/photo-1497436072909-60f360e1d4b1?auto=format&fit=crop&w=600&q=80" alt="Sustainable Green Urban Park">
+          </div>
+        </div>
+
+        <!-- 4 Core Smart City Pillars -->
+        <div class="pillars-grid">
+          <div class="pillar-card">
+            <div class="pillar-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+                <line x1="8" y1="21" x2="16" y2="21"></line>
+                <line x1="12" y1="17" x2="12" y2="21"></line>
+              </svg>
+            </div>
+            <h3>Smart Infrastructure</h3>
+            <p>Underground utility ducts, automated water grids, and sensor-enabled smart roads across every sector.</p>
+          </div>
+
+          <div class="pillar-card">
+            <div class="pillar-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M12 2a10 10 0 1 0 10 10"></path>
+                <path d="M12 12l8-8"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+            </div>
+            <h3>Digital Technology</h3>
+            <p>City-wide public Wi-Fi zones, unified citizen e-portals, and AI-assisted Integrated Command Center.</p>
+          </div>
+
+          <div class="pillar-card">
+            <div class="pillar-icon green">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              </svg>
+            </div>
+            <h3>Sustainable Development</h3>
+            <p>Transit-oriented urban planning, green-certified civic complexes, and solar-powered public buildings.</p>
+          </div>
+
+          <div class="pillar-card">
+            <div class="pillar-icon green">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path>
+                <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path>
+              </svg>
+            </div>
+            <h3>Environmental Protection</h3>
+            <p>Real-time air quality sensors, zero-discharge wastewater recycling, and protected urban biodiversity parks.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         4. TRANSPORTATION SECTION (6 Smart Mobility Cards)
+         ====================================================================== -->
+    <section id="transport" class="section-padding bg-light-grey">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Intelligent Urban Mobility</span>
+          <h2 class="section-title">Smart <span>Transportation Network</span></h2>
+          <p class="section-subtitle">Seamless, low-emission multimodal connectivity designed to eliminate congestion and reduce commute times.</p>
+        </div>
+
+        <div class="grid-3">
+          <!-- 1. Smart Bus Services -->
+          <article class="media-card">
+            <div class="media-card-img">
+              <img src="https://images.unsplash.com/photo-1570125909232-eb263c188f7e?auto=format&fit=crop&w=800&q=80" alt="Smart Electric Bus Services">
+              <span class="media-badge green">Zero-Emission Fleet</span>
+            </div>
+            <div class="media-card-body">
+              <h3>Smart Bus Services</h3>
+              <p>GPS-tracked air-conditioned electric buses with digital smart-card ticketing and live arrival boards at every shelter.</p>
+              <a href="#services" class="card-link">Learn More &rarr;</a>
+            </div>
+          </article>
+
+          <!-- 2. Metro Rail -->
+          <article class="media-card">
+            <div class="media-card-img">
+              <img src="https://images.unsplash.com/photo-1515162816999-a0c47dc192f7?auto=format&fit=crop&w=800&q=80" alt="Elevated Smart Metro Rail">
+              <span class="media-badge">High-Speed Transit</span>
+            </div>
+            <div class="media-card-body">
+              <h3>Metro Rail</h3>
+              <p>Automated rapid transit corridors connecting residential sectors, IT hubs, railway terminals, and the airport.</p>
+              <a href="#services" class="card-link">Learn More &rarr;</a>
+            </div>
+          </article>
+
+          <!-- 3. Electric Vehicles -->
+          <article class="media-card">
+            <div class="media-card-img">
+              <img src="https://images.unsplash.com/photo-1593941707882-a5bba14938c7?auto=format&fit=crop&w=800&q=80" alt="EV Fast Charging Stations">
+              <span class="media-badge green">EV Infrastructure</span>
+            </div>
+            <div class="media-card-body">
+              <h3>Electric Vehicles</h3>
+              <p>Solar-assisted DC fast-charging hubs deployed every 2 km alongside dedicated green lanes and EV tax incentives.</p>
+              <a href="#services" class="card-link">Learn More &rarr;</a>
+            </div>
+          </article>
+
+          <!-- 4. Smart Traffic Management -->
+          <article class="media-card">
+            <div class="media-card-img">
+              <img src="https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=800&q=80" alt="AI Smart Traffic Signals">
+              <span class="media-badge">AI Command Control</span>
+            </div>
+            <div class="media-card-body">
+              <h3>Smart Traffic Management</h3>
+              <p>Adaptive AI traffic signals that dynamically adjust green corridors based on live vehicle density and ambulance priority.</p>
+              <a href="#services" class="card-link">Learn More &rarr;</a>
+            </div>
+          </article>
+
+          <!-- 5. Bicycle Sharing -->
+          <article class="media-card">
+            <div class="media-card-img">
+              <img src="https://images.unsplash.com/photo-1507035895480-2b3156c31fc8?auto=format&fit=crop&w=800&q=80" alt="Public Smart Bicycle Sharing">
+              <span class="media-badge green">Last-Mile Green</span>
+            </div>
+            <div class="media-card-body">
+              <h3>Bicycle Sharing</h3>
+              <p>QR-unlocked smart e-bikes and dedicated shaded cycle tracks promoting healthy, emission-free neighborhood travel.</p>
+              <a href="#services" class="card-link">Learn More &rarr;</a>
+            </div>
+          </article>
+
+          <!-- 6. Smart Parking -->
+          <article class="media-card">
+            <div class="media-card-img">
+              <img src="https://images.unsplash.com/photo-1506521781263-d8422e82f27a?auto=format&fit=crop&w=800&q=80" alt="Automated Smart Parking Facility">
+              <span class="media-badge">IoT Bay Sensors</span>
+            </div>
+            <div class="media-card-body">
+              <h3>Smart Parking</h3>
+              <p>Sensor-guided multi-level parking plazas with real-time slot availability displays and automated FASTag payments.</p>
+              <a href="#services" class="card-link">Learn More &rarr;</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         5. HEALTHCARE & HOSPITALS SECTION (3 Illustrative Hospital Cards)
+         ====================================================================== -->
+    <section id="healthcare" class="section-padding">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Digital Health &amp; Wellness</span>
+          <h2 class="section-title">Healthcare &amp; <span>Smart Hospitals</span></h2>
+          <p class="section-subtitle">Connected medical centers offering electronic health records, telemedicine, and rapid emergency response.</p>
+        </div>
+
+        <div class="sample-notice">
+          <strong>Portal Notice:</strong> The hospital profiles below represent illustrative sample smart-city healthcare facilities for portal demonstration. For real medical emergencies across India, dial <strong>108</strong> or <strong>112</strong>.
+        </div>
+
+        <div class="grid-3">
+          <!-- Hospital 1 -->
+          <article class="media-card">
+            <div class="media-card-img">
+              <img src="https://images.unsplash.com/photo-1586773860418-d37222d8fce3?auto=format&fit=crop&w=800&q=80" alt="Horizon Multi-Specialty Smart Hospital">
+              <span class="media-badge">Central Medical District</span>
+            </div>
+            <div class="media-card-body">
+              <h3>Horizon Multi-Specialty Smart Hospital</h3>
+              <p>Tertiary care center equipped with AI diagnostic imaging, robotic surgery suites, and 24/7 digital OPD registration.</p>
+              <ul class="hospital-meta-list">
+                <li><strong>Services:</strong> <span>Cardiology, Neurology, ICU</span></li>
+                <li><strong>Ambulance:</strong> <span class="ambulance-tag">24/7 ALS Fleet (Dial 108)</span></li>
+                <li><strong>Helpdesk:</strong> <span>+91 866-240-1100 (Sample)</span></li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Hospital 2 -->
+          <article class="media-card">
+            <div class="media-card-img">
+              <img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=800&q=80" alt="Metro Care Trauma & Heart Institute">
+              <span class="media-badge">North Corridor</span>
+            </div>
+            <div class="media-card-body">
+              <h3>Metro Care Trauma &amp; Heart Institute</h3>
+              <p>Rapid-response trauma facility integrated with city green-corridor traffic signals for zero-delay emergency admissions.</p>
+              <ul class="hospital-meta-list">
+                <li><strong>Services:</strong> <span>Trauma Care, Orthopedics, Burn Unit</span></li>
+                <li><strong>Ambulance:</strong> <span class="ambulance-tag">GPS Cardiac Vans (Dial 108)</span></li>
+                <li><strong>Helpdesk:</strong> <span>+91 866-240-2200 (Sample)</span></li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Hospital 3 -->
+          <article class="media-card">
+            <div class="media-card-img">
+              <img src="https://images.unsplash.com/photo-1538108149393-fbbd81895907?auto=format&fit=crop&w=800&q=80" alt="GreenValley Women & Child Smart Center">
+              <span class="media-badge green">Eco-Certified Clinic</span>
+            </div>
+            <div class="media-card-body">
+              <h3>GreenValley Women &amp; Child Center</h3>
+              <p>Specialized maternal and pediatric hospital featuring neonatal intensive care, vaccination alerts, and tele-consultations.</p>
+              <ul class="hospital-meta-list">
+                <li><strong>Services:</strong> <span>Pediatrics, Maternity, NICU</span></li>
+                <li><strong>Ambulance:</strong> <span class="ambulance-tag">Neonatal Transport (Dial 108)</span></li>
+                <li><strong>Helpdesk:</strong> <span>+91 866-240-3300 (Sample)</span></li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         6. EDUCATION SECTION (6 Smart Education Cards)
+         ====================================================================== -->
+    <section id="education" class="section-padding bg-light-grey">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Knowledge &amp; Innovation Hub</span>
+          <h2 class="section-title">Smart <span>Education Ecosystem</span></h2>
+          <p class="section-subtitle">Empowering learners of every age through connected campuses, digital libraries, and interactive STEM labs.</p>
+        </div>
+
+        <div class="grid-3">
+          <!-- 1. Schools -->
+          <article class="media-card">
+            <div class="media-card-img">
+              <img src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=800&q=80" alt="Smart Public Schools">
+              <span class="media-badge">K-12 Excellence</span>
+            </div>
+            <div class="media-card-body">
+              <h3>Smart Schools</h3>
+              <p>Modern municipal and CBSE/ICSE schools equipped with solar campuses, robotics makerspaces, and safe smart-bus tracking.</p>
+            </div>
+          </article>
+
+          <!-- 2. Colleges -->
+          <article class="media-card">
+            <div class="media-card-img">
+              <img src="https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=800&q=80" alt="Technical & Degree Colleges">
+              <span class="media-badge">Higher Education</span>
+            </div>
+            <div class="media-card-body">
+              <h3>Colleges</h3>
+              <p>Autonomous engineering, medical, and arts colleges fostering industry-aligned skill training and startup incubation.</p>
+            </div>
+          </article>
+
+          <!-- 3. Universities -->
+          <article class="media-card">
+            <div class="media-card-img">
+              <img src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=800&q=80" alt="Research Universities">
+              <span class="media-badge">Global Research</span>
+            </div>
+            <div class="media-card-body">
+              <h3>Universities</h3>
+              <p>Multidisciplinary state and international university campuses driving AI, clean energy, and urban sustainability research.</p>
+            </div>
+          </article>
+
+          <!-- 4. Digital Learning Centers -->
+          <article class="media-card">
+            <div class="media-card-img">
+              <img src="https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&fit=crop&w=800&q=80" alt="Digital Learning Centers & E-Libraries">
+              <span class="media-badge green">Free Citizen Access</span>
+            </div>
+            <div class="media-card-body">
+              <h3>Digital Learning Centers</h3>
+              <p>Neighborhood e-libraries providing high-speed internet, e-books, competitive exam resources, and digital literacy workshops.</p>
+            </div>
+          </article>
+
+          <!-- 5. Smart Classrooms -->
+          <article class="media-card">
+            <div class="media-card-img">
+              <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=800&q=80" alt="Interactive Smart Classrooms">
+              <span class="media-badge">Interactive Learning</span>
+            </div>
+            <div class="media-card-body">
+              <h3>Smart Classrooms</h3>
+              <p>Interactive 4K flat panels, 3D science simulations, and cloud-synced lesson modules across public classrooms.</p>
+            </div>
+          </article>
+
+          <!-- 6. Online Education Services -->
+          <article class="media-card">
+            <div class="media-card-img">
+              <img src="https://images.unsplash.com/photo-1501504905252-473c47e087f8?auto=format&fit=crop&w=800&q=80" alt="Online Education Services">
+              <span class="media-badge">24/7 Learning Portal</span>
+            </div>
+            <div class="media-card-body">
+              <h3>Online Education Services</h3>
+              <p>Unified city e-learning platform offering live coding bootcamps, skill certifications, and scholarship portals.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         7. PUBLIC SERVICES SECTION (8 Citizen Service Cards)
+         ====================================================================== -->
+    <section id="services" class="section-padding">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Citizen e-Governance</span>
+          <h2 class="section-title">Essential <span>Public Services</span></h2>
+          <p class="section-subtitle">Fast, paperless municipal services accessible anytime from your home or neighborhood MeeSeva kiosk.</p>
+        </div>
+
+        <div class="grid-4">
+          <!-- 1. Online Bill Payments -->
+          <div class="service-card">
+            <div class="service-icon-box">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <rect x="2" y="5" width="20" height="14" rx="2"></rect>
+                <line x1="2" y1="10" x2="22" y2="10"></line>
+              </svg>
+            </div>
+            <h3>Online Bill Payments</h3>
+            <p>Pay municipal utility bills, broadband charges, and civic fees via UPI, net banking, or auto-debit with instant receipts.</p>
+            <a href="#contact" class="card-link">Access Portal &rarr;</a>
+          </div>
+
+          <!-- 2. Water Supply -->
+          <div class="service-card">
+            <div class="service-icon-box">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
+              </svg>
+            </div>
+            <h3>Water Supply</h3>
+            <p>Smart metered 24/7 pressurized drinking water supply, new tap connection requests, and live water quality monitoring.</p>
+            <a href="#contact" class="card-link">Check Supply &rarr;</a>
+          </div>
+
+          <!-- 3. Electricity Services -->
+          <div class="service-card">
+            <div class="service-icon-box">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+              </svg>
+            </div>
+            <h3>Electricity Services</h3>
+            <p>Smart AMI meter consumption tracking, rooftop solar net-metering approvals, and automated outage alerts.</p>
+            <a href="#contact" class="card-link">Manage Power &rarr;</a>
+          </div>
+
+          <!-- 4. Waste Management -->
+          <div class="service-card">
+            <div class="service-icon-box">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <polyline points="3 6 5 6 21 6"></polyline>
+                <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+                <path d="M10 11v6"></path>
+                <path d="M14 11v6"></path>
+              </svg>
+            </div>
+            <h3>Waste Management</h3>
+            <p>RFID-monitored door-to-door segregated waste collection, e-waste drop points, and bulk garden waste pickup.</p>
+            <a href="#contact" class="card-link">Schedule Pickup &rarr;</a>
+          </div>
+
+          <!-- 5. Property Tax Payment -->
+          <div class="service-card">
+            <div class="service-icon-box">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                <polyline points="9 22 9 12 15 12 15 22"></polyline>
+              </svg>
+            </div>
+            <h3>Property Tax Payment</h3>
+            <p>Self-assessment property tax calculator, online tax payment with early-bird rebates, and digital mutation certificates.</p>
+            <a href="#contact" class="card-link">Pay Tax Online &rarr;</a>
+          </div>
+
+          <!-- 6. Public Complaints -->
+          <div class="service-card">
+            <div class="service-icon-box">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+              </svg>
+            </div>
+            <h3>Public Complaints</h3>
+            <p>Geo-tagged civic grievance redressal for road repairs, drainage, or sanitation with guaranteed 48-hour SLA tracking.</p>
+            <a href="#contact" class="card-link">Lodge Grievance &rarr;</a>
+          </div>
+
+          <!-- 7. Street Lighting -->
+          <div class="service-card">
+            <div class="service-icon-box">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <circle cx="12" cy="12" r="5"></circle>
+                <line x1="12" y1="1" x2="12" y2="3"></line>
+                <line x1="12" y1="21" x2="12" y2="23"></line>
+                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              </svg>
+            </div>
+            <h3>Street Lighting</h3>
+            <p>Centralized SCADA-controlled energy-efficient LED streetlights with automatic fault detection across all avenues.</p>
+            <a href="#contact" class="card-link">Report Outage &rarr;</a>
+          </div>
+
+          <!-- 8. Citizen Support -->
+          <div class="service-card">
+            <div class="service-icon-box">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+              </svg>
+            </div>
+            <h3>Citizen Support</h3>
+            <p>24/7 multilingual civic helpline, birth/death certificate downloads, and senior citizen doorstep assistance.</p>
+            <a href="#contact" class="card-link">Contact Desk &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         8. EMERGENCY INFORMATION SECTION (High-Visibility Crimson Red)
+         ====================================================================== -->
+    <section id="emergency" class="emergency-section">
+      <div class="container">
+        <div class="emergency-header">
+          <span class="section-tag">24/7 Rapid Response Helplines</span>
+          <h2>Emergency Information &amp; Helplines</h2>
+          <p>Immediate toll-free Indian emergency response services integrated with SmartCity 360 GPS dispatch.</p>
+        </div>
+
+        <div class="grid-4">
+          <!-- Police Emergency - 112 -->
+          <div class="emergency-card">
+            <div class="emergency-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              </svg>
+            </div>
+            <h3>Police Emergency</h3>
+            <span class="emergency-number">112</span>
+            <p>National Emergency Response Support System &amp; Smart Patrol Dispatch</p>
+          </div>
+
+          <!-- Fire Emergency - 101 -->
+          <div class="emergency-card">
+            <div class="emergency-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+                <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path>
+              </svg>
+            </div>
+            <h3>Fire Emergency</h3>
+            <span class="emergency-number">101</span>
+            <p>24/7 Fire &amp; Rescue Stations with Automated Hydrant Mapping</p>
+          </div>
+
+          <!-- Ambulance - 108 -->
+          <div class="emergency-card">
+            <div class="emergency-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+                <path d="M22 12h-4l-3 9L9 3l-3 9H2"></path>
+              </svg>
+            </div>
+            <h3>Ambulance</h3>
+            <span class="emergency-number">108</span>
+            <p>GPS-Enabled Advanced Life Support Ambulances &amp; Trauma Care</p>
+          </div>
+
+          <!-- Women Helpline - 181 -->
+          <div class="emergency-card">
+            <div class="emergency-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+                <circle cx="12" cy="8" r="5"></circle>
+                <path d="M20 21a8 8 0 1 0-16 0"></path>
+              </svg>
+            </div>
+            <h3>Women Helpline</h3>
+            <span class="emergency-number">181</span>
+            <p>24/7 Women Safety, She-Team Rapid Assistance &amp; Counseling</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         9. CITY STATISTICS SECTION (Clearly Labeled Sample Metrics)
+         ====================================================================== -->
+    <section id="statistics" class="section-padding bg-light-grey">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Urban Planning Benchmarks</span>
+          <h2 class="section-title">Smart City <span>Sample Statistics</span></h2>
+          <p class="section-subtitle">Illustrative urban development metrics demonstrating SmartCity 360 infrastructure capacity (Sample Demonstration Data).</p>
+        </div>
+
+        <div class="stats-grid">
+          <!-- 1. Total Population -->
+          <div class="stat-card">
+            <div class="stat-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+              </svg>
+            </div>
+            <div>
+              <div class="stat-number">1.42M</div>
+              <div class="stat-label">Total Population (Sample)</div>
+              <div class="stat-desc">Projected metropolitan region residents served</div>
+            </div>
+          </div>
+
+          <!-- 2. Number of Hospitals -->
+          <div class="stat-card">
+            <div class="stat-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+                <line x1="12" y1="8" x2="12" y2="16"></line>
+                <line x1="8" y1="12" x2="16" y2="12"></line>
+              </svg>
+            </div>
+            <div>
+              <div class="stat-number">48</div>
+              <div class="stat-label">Number of Hospitals (Sample)</div>
+              <div class="stat-desc">Smart multi-specialty &amp; primary health centers</div>
+            </div>
+          </div>
+
+          <!-- 3. Number of Schools -->
+          <div class="stat-card">
+            <div class="stat-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+              </svg>
+            </div>
+            <div>
+              <div class="stat-number">320+</div>
+              <div class="stat-label">Number of Schools (Sample)</div>
+              <div class="stat-desc">Digitally enabled K-12 &amp; higher learning campuses</div>
+            </div>
+          </div>
+
+          <!-- 4. Public Transportation Routes -->
+          <div class="stat-card">
+            <div class="stat-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <rect x="4" y="3" width="16" height="16" rx="2"></rect>
+                <line x1="4" y1="11" x2="20" y2="11"></line>
+                <circle cx="8" cy="15" r="1"></circle>
+                <circle cx="16" cy="15" r="1"></circle>
+              </svg>
+            </div>
+            <div>
+              <div class="stat-number">115</div>
+              <div class="stat-label">Public Transport Routes (Sample)</div>
+              <div class="stat-desc">Integrated e-bus, metro feeder &amp; shuttle lines</div>
+            </div>
+          </div>
+
+          <!-- 5. Green Spaces -->
+          <div class="stat-card">
+            <div class="stat-icon green">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M12 22v-7"></path>
+                <path d="M9 15h6l-3-7-3 7z"></path>
+                <path d="M7 10h10l-5-8-5 8z"></path>
+              </svg>
+            </div>
+            <div>
+              <div class="stat-number">34%</div>
+              <div class="stat-label">Green Spaces (Sample)</div>
+              <div class="stat-desc">Urban parks, riverfront gardens &amp; forest buffers</div>
+            </div>
+          </div>
+
+          <!-- 6. Smart Street Lights -->
+          <div class="stat-card">
+            <div class="stat-icon green">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <circle cx="12" cy="12" r="5"></circle>
+                <line x1="12" y1="1" x2="12" y2="3"></line>
+                <line x1="12" y1="21" x2="12" y2="23"></line>
+                <line x1="1" y1="12" x2="3" y2="12"></line>
+                <line x1="21" y1="12" x2="23" y2="12"></line>
+              </svg>
+            </div>
+            <div>
+              <div class="stat-number">42,500+</div>
+              <div class="stat-label">Smart Street Lights (Sample)</div>
+              <div class="stat-desc">IoT-dimmable solar LED poles across city avenues</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         10. IMPORTANT LOCATIONS SECTION (8 City Landmark Cards)
+         ====================================================================== -->
+    <section id="locations" class="section-padding">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">City Landmarks &amp; Hubs</span>
+          <h2 class="section-title">Important <span>City Locations</span></h2>
+          <p class="section-subtitle">Explore major transit gateways, civic centers, green recreational parks, and cultural landmarks.</p>
+        </div>
+
+        <div class="grid-4">
+          <!-- 1. Railway Station -->
+          <article class="media-card">
+            <div class="media-card-img">
+              <img src="https://images.unsplash.com/photo-1474487548417-781cb71495f3?auto=format&fit=crop&w=800&q=80" alt="Central Smart Railway Station">
+              <span class="media-badge">Rail Hub</span>
+            </div>
+            <div class="media-card-body">
+              <h3>Railway Station</h3>
+              <p>Modernized multi-platform rail terminal featuring digital concourses, escalators, and direct metro rail integration.</p>
+            </div>
+          </article>
+
+          <!-- 2. Airport -->
+          <article class="media-card">
+            <div class="media-card-img">
+              <img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=800&q=80" alt="International Smart Airport">
+              <span class="media-badge">Aviation Gateway</span>
+            </div>
+            <div class="media-card-body">
+              <h3>Airport</h3>
+              <p>Solar-powered regional and international aviation terminal offering DigiYatra biometric boarding and express shuttle links.</p>
+            </div>
+          </article>
+
+          <!-- 3. Bus Station -->
+          <article class="media-card">
+            <div class="media-card-img">
+              <img src="https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=800&q=80" alt="Intercity Smart Bus Terminal">
+              <span class="media-badge">Intercity Transit</span>
+            </div>
+            <div class="media-card-body">
+              <h3>Bus Station</h3>
+              <p>Centralized intercity and electric city bus terminus with air-conditioned passenger lounges and live departure screens.</p>
+            </div>
+          </article>
+
+          <!-- 4. Government Offices -->
+          <article class="media-card">
+            <div class="media-card-img">
+              <img src="https://images.unsplash.com/photo-1577495508048-b635879837f1?auto=format&fit=crop&w=800&q=80" alt="Secretariat & Government Offices">
+              <span class="media-badge">Administration</span>
+            </div>
+            <div class="media-card-body">
+              <h3>Government Offices</h3>
+              <p>Integrated Civic Secretariat and Single-Window Citizen Facilitation Towers built to green platinum standards.</p>
+            </div>
+          </article>
+
+          <!-- 5. Shopping Malls -->
+          <article class="media-card">
+            <div class="media-card-img">
+              <img src="https://images.unsplash.com/photo-1519567241046-7f570eee3ce6?auto=format&fit=crop&w=800&q=80" alt="Smart Commercial Shopping Malls">
+              <span class="media-badge">Retail &amp; Leisure</span>
+            </div>
+            <div class="media-card-body">
+              <h3>Shopping Malls</h3>
+              <p>Vibrant commercial gallerias offering retail outlets, multiplex cinemas, EV parking bays, and family dining plazas.</p>
+            </div>
+          </article>
+
+          <!-- 6. Public Parks -->
+          <article class="media-card">
+            <div class="media-card-img">
+              <img src="https://images.unsplash.com/photo-1519331379826-f10be5486c6f?auto=format&fit=crop&w=800&q=80" alt="Krishna Riverfront Public Parks">
+              <span class="media-badge green">Eco Recreation</span>
+            </div>
+            <div class="media-card-body">
+              <h3>Public Parks</h3>
+              <p>Expansive botanical gardens, lakeside jogging trails, open-air amphitheaters, and solar-lit wellness zones.</p>
+            </div>
+          </article>
+
+          <!-- 7. Tourist Attractions -->
+          <article class="media-card">
+            <div class="media-card-img">
+              <img src="https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&w=800&q=80" alt="Heritage & Cultural Tourist Attractions">
+              <span class="media-badge">Heritage &amp; Culture</span>
+            </div>
+            <div class="media-card-body">
+              <h3>Tourist Attractions</h3>
+              <p>Historic Buddhist stupas, riverside ghats, cultural museums, and evening musical fountain promenades.</p>
+            </div>
+          </article>
+
+          <!-- 8. Important Public Buildings -->
+          <article class="media-card">
+            <div class="media-card-img">
+              <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=800&q=80" alt="Convention Center & Civic Buildings">
+              <span class="media-badge">Civic Landmarks</span>
+            </div>
+            <div class="media-card-body">
+              <h3>Important Public Buildings</h3>
+              <p>International Convention Center, Central Digital Library, High Court Complex, and Smart Command Center.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         11. SMART ENVIRONMENT SECTION (Green Sustainability Focus)
+         ====================================================================== -->
+    <section id="environment" class="section-padding bg-light-grey">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag green">Clean &amp; Green Initiative</span>
+          <h2 class="section-title green">Smart <span>Environment &amp; Sustainability</span></h2>
+          <p class="section-subtitle">Leveraging clean energy, IoT environmental telemetry, and circular waste systems for a net-zero urban future.</p>
+        </div>
+
+        <div class="env-banner">
+          <div>
+            <h3>🌿 Net-Zero Carbon Urban Mission</h3>
+            <p>SmartCity 360 continuously monitors air quality, water tables, and renewable power generation across all zones to ensure healthy living for future generations.</p>
+          </div>
+          <a href="#statistics" class="btn btn-emerald">View Eco Metrics</a>
+        </div>
+
+        <div class="grid-3">
+          <!-- 1. Solar Energy -->
+          <div class="env-card">
+            <div class="pillar-icon green">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2"></path>
+              </svg>
+            </div>
+            <h3>Solar Energy</h3>
+            <p>Rooftop solar panels on government buildings, canal-top solar arrays, and solar-powered bus shelters feeding clean electricity into the smart grid.</p>
+          </div>
+
+          <!-- 2. Green Buildings -->
+          <div class="env-card">
+            <div class="pillar-icon green">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M3 21h18"></path>
+                <path d="M5 21V7l7-4 7 4v14"></path>
+              </svg>
+            </div>
+            <h3>Green Buildings</h3>
+            <p>IGBC-certified energy-efficient architecture featuring passive cooling facades, daylight harvesting, and automated HVAC controls.</p>
+          </div>
+
+          <!-- 3. Smart Waste Management -->
+          <div class="env-card">
+            <div class="pillar-icon green">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M7 19H4.815a1.83 1.83 0 0 1-1.57-.881 1.785 1.785 0 0 1-.004-1.784L7.196 9.5"></path>
+                <path d="M11 19h8.203a1.83 1.83 0 0 0 1.556-.89 1.784 1.784 0 0 0 0-1.775l-1.226-2.12"></path>
+                <path d="M14 16l-3 3 3 3"></path>
+              </svg>
+            </div>
+            <h3>Smart Waste Management</h3>
+            <p>Ultrasonic fill-level sensors in public bins optimize collection routes while waste-to-compost plants convert organic waste into city park fertilizer.</p>
+          </div>
+
+          <!-- 4. Water Conservation -->
+          <div class="env-card">
+            <div class="pillar-icon green">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
+              </svg>
+            </div>
+            <h3>Water Conservation</h3>
+            <p>Mandatory rainwater harvesting recharge wells, sponge-city permeable pavements, and tertiary-treated water reuse for urban landscaping.</p>
+          </div>
+
+          <!-- 5. Pollution Monitoring -->
+          <div class="env-card">
+            <div class="pillar-icon green">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M22 12h-4l-3 9L9 3l-3 9H2"></path>
+              </svg>
+            </div>
+            <h3>Pollution Monitoring</h3>
+            <p>IoT environmental stations track real-time AQI, PM2.5, noise levels, and river water purity on public digital display boards.</p>
+          </div>
+
+          <!-- 6. Green Transportation -->
+          <div class="env-card">
+            <div class="pillar-icon green">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <circle cx="5.5" cy="17.5" r="3.5"></circle>
+                <circle cx="18.5" cy="17.5" r="3.5"></circle>
+                <path d="M15 6a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm-3 11.5V14l-3-3 4-3 2 3h2"></path>
+              </svg>
+            </div>
+            <h3>Green Transportation</h3>
+            <p>Tree-lined pedestrian boulevards, e-rickshaw feeder zones, and electric public buses drastically cut urban tailpipe emissions.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         12. LATEST NEWS & ANNOUNCEMENTS (4 Civic Update Cards)
+         ====================================================================== -->
+    <section id="news" class="section-padding">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Civic Bulletin</span>
+          <h2 class="section-title">Latest News &amp; <span>Announcements</span></h2>
+          <p class="section-subtitle">Stay informed with official infrastructure milestones, transit expansions, and public welfare campaigns.</p>
+        </div>
+
+        <div class="grid-4">
+          <!-- News 1 -->
+          <article class="media-card">
+            <div class="media-card-img">
+              <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=800&q=80" alt="Smart City Development Updates">
+              <span class="media-badge">Development Update</span>
+            </div>
+            <div class="media-card-body">
+              <span class="news-date">November 24, 2026</span>
+              <h3>Phase-II Fiber Grid &amp; Free Public Wi-Fi Rollout</h3>
+              <p>High-speed 5G-ready public Wi-Fi hotspots expanded to 85 additional parks, bus terminals, and community libraries.</p>
+              <a href="#contact" class="card-link">Read Bulletin &rarr;</a>
+            </div>
+          </article>
+
+          <!-- News 2 -->
+          <article class="media-card">
+            <div class="media-card-img">
+              <img src="https://images.unsplash.com/photo-1570125909232-eb263c188f7e?auto=format&fit=crop&w=800&q=80" alt="New Transportation Projects">
+              <span class="media-badge">Transportation Project</span>
+            </div>
+            <div class="media-card-body">
+              <span class="news-date">November 18, 2026</span>
+              <h3>50 New Zero-Emission Electric Buses Flagged Off</h3>
+              <p>New air-conditioned e-bus routes launched connecting Vijayawada-Amaravati transit corridors with unified QR ticketing.</p>
+              <a href="#transport" class="card-link">View Routes &rarr;</a>
+            </div>
+          </article>
+
+          <!-- News 3 -->
+          <article class="media-card">
+            <div class="media-card-img">
+              <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=800&q=80" alt="Public Service Announcements">
+              <span class="media-badge">Public Announcement</span>
+            </div>
+            <div class="media-card-body">
+              <span class="news-date">November 10, 2026</span>
+              <h3>5% Early-Bird Rebate on Online Property Tax</h3>
+              <p>Citizens paying annual municipal property tax via the SmartCity 360 portal before December 31 receive an instant 5% rebate.</p>
+              <a href="#services" class="card-link">Pay Online &rarr;</a>
+            </div>
+          </article>
+
+          <!-- News 4 -->
+          <article class="media-card">
+            <div class="media-card-img">
+              <img src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=800&q=80" alt="Environmental Campaigns">
+              <span class="media-badge green">Green Campaign</span>
+            </div>
+            <div class="media-card-body">
+              <span class="news-date">November 02, 2026</span>
+              <h3>"Green Amaravati" 1-Lakh Sapling Plantation Drive</h3>
+              <p>Join resident welfare associations and schools this weekend to plant native shade trees along the riverfront green belt.</p>
+              <a href="#environment" class="card-link">Join Campaign &rarr;</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         13. CONTACT & CITIZEN HELPDESK SECTION
+         ====================================================================== -->
+    <section id="contact" class="section-padding bg-light-grey">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Citizen Helpdesk</span>
+          <h2 class="section-title">Contact <span>City Administration</span></h2>
+          <p class="section-subtitle">Connect with municipal departments, submit civic feedback, or visit our Citizen Facilitation Center.</p>
+        </div>
+
+        <div class="contact-wrapper">
+          <!-- City Administration Contact Info -->
+          <div class="contact-details-box">
+            <h3>Municipal Administration Office</h3>
+            <p>Integrated Command &amp; Control Center, Amaravati Capital Region, Andhra Pradesh.</p>
+
+            <div class="contact-row">
+              <div class="contact-row-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                  <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+              </div>
+              <div>
+                <h4>Administration Address</h4>
+                <p>Block-1, SmartCity 360 Civic Tower, Amaravati – Vijayawada Corridor, Andhra Pradesh 522503</p>
+              </div>
+            </div>
+
+            <div class="contact-row">
+              <div class="contact-row-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                </svg>
+              </div>
+              <div>
+                <h4>Toll-Free Citizen Helpline</h4>
+                <p>1800-425-3600 / +91 866-255-0360</p>
+              </div>
+            </div>
+
+            <div class="contact-row">
+              <div class="contact-row-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                  <polyline points="22,6 12,13 2,6"></polyline>
+                </svg>
+              </div>
+              <div>
+                <h4>Official Email</h4>
+                <p>helpdesk@smartcity360.gov.in</p>
+              </div>
+            </div>
+
+            <div class="contact-row">
+              <div class="contact-row-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+              </div>
+              <div>
+                <h4>Office Working Hours</h4>
+                <p>Monday – Saturday: 9:30 AM – 6:00 PM (Online Portal &amp; Emergency Desk: 24/7)</p>
+              </div>
+            </div>
+
+            <div class="social-links-row">
+              <a href="#contact" class="social-badge" aria-label="X Twitter">X</a>
+              <a href="#contact" class="social-badge" aria-label="Facebook">FB</a>
+              <a href="#contact" class="social-badge" aria-label="Instagram">IG</a>
+              <a href="#contact" class="social-badge" aria-label="YouTube">YT</a>
+            </div>
+          </div>
+
+          <!-- Pure HTML5 Contact Form -->
+          <div class="contact-form-box">
+            <h3 style="font-size: 1.4rem; font-weight: 800; color: var(--navy-dark); margin-bottom: 6px;">Send a Message or Civic Request</h3>
+            <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 22px;">Fill out the form below to reach our municipal support desk.</p>
+
+            <form action="#contact">
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="citizen-name">Full Name</label>
+                  <input type="text" id="citizen-name" placeholder="Enter your full name" required>
+                </div>
+
+                <div class="form-group">
+                  <label for="citizen-email">Email Address</label>
+                  <input type="email" id="citizen-email" placeholder="citizen@example.com" required>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="citizen-subject">Subject / Department</label>
+                <select id="citizen-subject" required>
+                  <option value="">-- Select Department or Inquiry Type --</option>
+                  <option value="public-services">Public Services &amp; Utility Billing</option>
+                  <option value="transport">Smart Transportation &amp; Metro</option>
+                  <option value="healthcare">Healthcare &amp; Sanitation</option>
+                  <option value="environment">Smart Environment &amp; Street Lighting</option>
+                  <option value="general">General Feedback / Suggestion</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="citizen-message">Message</label>
+                <textarea id="citizen-message" rows="4" placeholder="Describe your inquiry, location sector, or feedback..." required></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-primary" style="width: 100%;">Submit Citizen Request</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       14. COMPREHENSIVE CIVIC FOOTER
+       ======================================================================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <!-- About Us -->
+        <div class="footer-brand">
+          <a href="#home" class="logo">
+            <div class="logo-emblem">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M3 21h18"></path>
+                <path d="M5 21V7l7-4 7 4v14"></path>
+                <path d="M9 21v-6h6v6"></path>
+              </svg>
+            </div>
+            <div class="brand-text">
+              <span class="brand-title" style="color: #ffffff;">SmartCity <span>360</span></span>
+              <span class="brand-sub">Amaravati Civic Portal</span>
+            </div>
+          </a>
+          <p>SmartCity 360 is a unified digital civic portal built to connect citizens with intelligent transportation, green infrastructure, healthcare, education, and transparent e-governance services.</p>
+          <div class="social-links-row" style="border-top: none; padding-top: 0; margin-top: 0;">
+            <a href="#home" class="social-badge" aria-label="X Twitter">X</a>
+            <a href="#home" class="social-badge" aria-label="Facebook">FB</a>
+            <a href="#home" class="social-badge" aria-label="Instagram">IG</a>
+            <a href="#home" class="social-badge" aria-label="YouTube">YT</a>
+          </div>
+        </div>
+
+        <!-- Quick Navigation Links -->
+        <div>
+          <h4>Quick Navigation</h4>
+          <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About Smart City</a></li>
+            <li><a href="#transport">Transportation</a></li>
+            <li><a href="#healthcare">Healthcare &amp; Hospitals</a></li>
+            <li><a href="#education">Smart Education</a></li>
+            <li><a href="#locations">Important Locations</a></li>
+            <li><a href="#environment">Smart Environment</a></li>
+            <li><a href="#news">Latest News</a></li>
+          </ul>
+        </div>
+
+        <!-- Public Services -->
+        <div>
+          <h4>Public Services</h4>
+          <ul>
+            <li><a href="#services">Online Bill Payments</a></li>
+            <li><a href="#services">Water Supply &amp; Metering</a></li>
+            <li><a href="#services">Electricity &amp; Solar Grid</a></li>
+            <li><a href="#services">Smart Waste Management</a></li>
+            <li><a href="#services">Property Tax Payment</a></li>
+            <li><a href="#services">Public Complaints (SLA)</a></li>
+            <li><a href="#services">Smart Street Lighting</a></li>
+            <li><a href="#contact">24/7 Citizen Support</a></li>
+          </ul>
+        </div>
+
+        <!-- Emergency Contacts & Admin Info -->
+        <div>
+          <h4>Emergency Helplines</h4>
+          <ul class="footer-emergency-list">
+            <li><span>Police Emergency</span> <strong>112</strong></li>
+            <li><span>Fire Emergency</span> <strong>101</strong></li>
+            <li><span>Ambulance Service</span> <strong>108</strong></li>
+            <li><span>Women Helpline</span> <strong>181</strong></li>
+          </ul>
+          <p style="font-size: 0.82rem; color: #94a3b8; margin-top: 14px;">
+            Civic Tower, Amaravati – Vijayawada Region, AP<br>
+            Email: helpdesk@smartcity360.gov.in
+          </p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 SmartCity 360 — Amaravati Smart City Portal. All Rights Reserved.</p>
+        <p>Note: Sample city metrics &amp; hospital profiles are illustrative portal demonstrations.</p>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
